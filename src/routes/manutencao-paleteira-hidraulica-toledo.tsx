@@ -12,11 +12,11 @@ export const Route = createFileRoute("/manutencao-paleteira-hidraulica-toledo")(
       { name: "description", content: content.description },
       { property: "og:title", content: content.seoTitle },
       { property: "og:description", content: content.description },
-      { property: "og:url", content: "https://hidraumil.lovable.app/manutencao-paleteira-hidraulica-toledo" },
+      { property: "og:url", content: "https://hidraumil.com.br/manutencao-paleteira-hidraulica-toledo" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://hidraumil.lovable.app/manutencao-paleteira-hidraulica-toledo" }],
+    links: [{ rel: "canonical", href: "https://hidraumil.com.br/manutencao-paleteira-hidraulica-toledo" }],
   }),
   component: () => <CityServicePage content={content} />,
 });

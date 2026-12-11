@@ -17,6 +17,7 @@ import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import faviconAsset from "@/assets/favicon.png.asset.json";
 import { websiteSchema } from "@/lib/site";
+import { initAnalytics, applyPreviewNoindex } from "@/lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -130,6 +131,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    applyPreviewNoindex();
+    initAnalytics();
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <Header />

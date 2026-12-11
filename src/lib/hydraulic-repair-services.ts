@@ -3,6 +3,7 @@ export type RepairService = {
   path: string; title: string; description: string; h1: string; subtitle: string;
   intro: string[]; sections: { title: string; paragraphs?: string[]; items?: { title: string; text: string }[] }[];
   steps: { title: string; text: string }[]; questions: RepairQuestion[];
+  cityLinksIntro?: string;
 };
 
 export const jackRepairService: RepairService = {
@@ -90,7 +91,7 @@ export const cylinderRepairService: RepairService = {
 };
 
 export function repairServiceHead(service: RepairService) {
-  const url = `https://hidraumil.lovable.app${service.path}`;
+  const url = `https://hidraumil.com.br${service.path}`;
   return {
     meta: [
       { title: service.title },

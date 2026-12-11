@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { PageHero } from "@/components/site/PageHero";
 import { FiquePorDentro } from "@/components/site/FiquePorDentro";
 import { ContactForm } from "@/components/site/ContactForm";
-import { SITE } from "@/lib/site";
+import { SITE, services } from "@/lib/site";
+import { Link, useLocation } from "@tanstack/react-router";
 import { MapPin, CheckCircle2 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 
@@ -37,6 +38,10 @@ export function ServicePageShell({
     ] : { "@type": "AdministrativeArea", name: "Oeste do Paraná" },
   };
 
+  const pathname = useLocation({ select: l => l.pathname.replace(/\/+$/, "") });
+  const isServicePage = services.some(s => s.slug === pathname);
+  const otherServices = services.filter(s => s.slug !== pathname);
+
   return (
     <>
       <PageHero eyebrow={cityCopy ? `${cityCopy.city} · PR` : "Cascavel · PR"} title={title} subtitle={subtitle} badges={!factualCopy} />
@@ -44,6 +49,22 @@ export function ServicePageShell({
       <article id="detalhes" className="bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 md:py-24 space-y-20">
           {children}
+
+          {isServicePage && (
+            <section aria-labelledby="outros-servicos">
+              <h2 id="outros-servicos" className="text-3xl md:text-4xl font-semibold text-secondary leading-[1.15]">Outros serviços</h2>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {otherServices.map(s => (
+                  <li key={s.slug}>
+                    <Link to={s.slug as any} className="block h-full rounded-xl border border-border bg-card p-4 transition hover:border-primary">
+                      <span className="font-semibold text-secondary">{s.title}</span>
+                      <span className="mt-1 block text-sm text-muted-foreground">{s.short}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* Cobertura */}
           <section className="relative overflow-hidden rounded-[2rem] bg-[#0F1C2E] text-white p-10 md:p-14">

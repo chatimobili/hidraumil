@@ -12,11 +12,11 @@ export const Route = createFileRoute("/manutencao-paleteira-hidraulica-medianeir
       { name: "description", content: content.description },
       { property: "og:title", content: content.seoTitle },
       { property: "og:description", content: content.description },
-      { property: "og:url", content: "https://hidraumil.lovable.app/manutencao-paleteira-hidraulica-medianeira" },
+      { property: "og:url", content: "https://hidraumil.com.br/manutencao-paleteira-hidraulica-medianeira" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://hidraumil.lovable.app/manutencao-paleteira-hidraulica-medianeira" }],
+    links: [{ rel: "canonical", href: "https://hidraumil.com.br/manutencao-paleteira-hidraulica-medianeira" }],
   }),
   component: () => <CityServicePage content={content} />,
 });

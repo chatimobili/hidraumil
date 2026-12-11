@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { BlogArticle } from "@/components/site/BlogArticle";
 
 const meta = {
@@ -29,7 +30,7 @@ function Page() {
     <BlogArticle {...meta}>
       <h2>Por que o aluguel de paleteira virou padrão para muitas empresas</h2>
       <p>
-        Há alguns anos, comprar paleteira era praticamente a única opção. Hoje, cada vez mais empresas em Cascavel e no Oeste do Paraná descobriram que <strong>alugar paleteira hidráulica</strong> é mais inteligente do que imobilizar capital em equipamento que pode estar parado parte do mês — ou que pode quebrar e travar a operação. A locação resolve três coisas ao mesmo tempo: previsibilidade de custo, manutenção fora do seu colo e flexibilidade para crescer ou reduzir.
+        Há alguns anos, comprar paleteira era praticamente a única opção. Hoje, cada vez mais empresas em Cascavel e no Oeste do Paraná descobriram que <strong>alugar paleteira hidráulica</strong> é mais inteligente do que imobilizar capital em equipamento que pode estar parado parte do mês — ou que pode quebrar e travar a operação. A locação resolve três coisas ao mesmo tempo: previsibilidade de custo, manutenção fora do seu colo e flexibilidade para crescer ou reduzir. Veja modelos e planos na página de <Link to="/locacao-paleteiras-hidraulicas-cascavel">aluguel de paleteira em Cascavel</Link>.
       </p>
 
       <h2>Como funciona o aluguel de paleteira na prática</h2>
@@ -81,6 +82,9 @@ function Page() {
       <h2>Atendimento em Cascavel e Oeste do Paraná</h2>
       <p>
         A Hidraumil mantém frota própria de paleteiras manuais, semielétricas e elétricas disponíveis para locação imediata em Cascavel, Toledo, Foz do Iguaçu, Marechal Cândido Rondon e demais cidades do Oeste do Paraná. Entrega rápida, manutenção inclusa e contratos flexíveis. Fale pelo WhatsApp e receba uma proposta sob medida em poucas horas.
+      </p>
+      <p>
+        Pronto para contratar? Confira modelos disponíveis, planos e como funciona o <Link to="/locacao-paleteiras-hidraulicas-cascavel">aluguel de paleteira em Cascavel</Link>.
       </p>
     </BlogArticle>
   );

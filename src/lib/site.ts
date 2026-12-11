@@ -31,6 +31,30 @@ export const services = [
     icon: "Cog",
   },
   {
+    slug: "/conserto-transpaleteira-cascavel",
+    title: "Conserto de Transpaleteira",
+    short: "Conserto de transpaleteiras manuais e elétricas com coleta e entrega em Cascavel.",
+    icon: "Hammer",
+  },
+  {
+    slug: "/conserto-empilhadeira-manual-cascavel",
+    title: "Conserto de Empilhadeira Manual",
+    short: "Reparo de empilhadeiras manuais e semielétricas: hidráulico, corrente e torre.",
+    icon: "Wrench",
+  },
+  {
+    slug: "/conserto-prensa-hidraulica-cascavel",
+    title: "Conserto de Prensa Hidráulica",
+    short: "Conserto de prensas hidráulicas de oficina: cilindro, bomba, vedações e manômetro.",
+    icon: "Cog",
+  },
+  {
+    slug: "/conserto-macaco-jacare-cascavel",
+    title: "Conserto de Macaco Jacaré",
+    short: "Conserto de macaco jacaré que não sobe, desce sozinho ou vaza óleo.",
+    icon: "Wrench",
+  },
+  {
     slug: "/manutencao-paleteiras-hidraulicas-cascavel",
     title: "Manutenção de Paleteira",
     short: "Manutenção de paleteira preventiva e corretiva com técnicos especializados e garantia por escrito.",

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { BlogArticle } from "@/components/site/BlogArticle";
 
 const meta = {
@@ -32,7 +33,7 @@ function Page() {
     <BlogArticle {...meta}>
       <h2>Por que o conserto de paleteira hidráulica precisa ser feito por especialista</h2>
       <p>
-        A paleteira hidráulica é um equipamento aparentemente simples, mas que reúne sistema mecânico, hidráulico e estrutural num só corpo. Quando ela falha, o problema raramente é só "o que aparece" — um vazamento de óleo pode indicar selo gasto, mas também pode ser sinal de uma haste do cilindro empenada por excesso de carga. Por isso, o <strong>conserto de paleteira hidráulica em Cascavel</strong> precisa começar sempre por um diagnóstico técnico feito por quem entende do equipamento — não por "tentativa e erro" que destrói peças boas no caminho.
+        A paleteira hidráulica é um equipamento aparentemente simples, mas que reúne sistema mecânico, hidráulico e estrutural num só corpo. Quando ela falha, o problema raramente é só "o que aparece" — um vazamento de óleo pode indicar selo gasto, mas também pode ser sinal de uma haste do cilindro empenada por excesso de carga. Por isso, o <strong>conserto de paleteira hidráulica em Cascavel</strong> precisa começar sempre por um diagnóstico técnico feito por quem entende do equipamento — não por "tentativa e erro" que destrói peças boas no caminho. Saiba como funciona nosso <Link to="/conserto-paleteira-hidraulica-cascavel">conserto de paleteira em Cascavel</Link>.
       </p>
       <p>
         Na Hidraumil, atendemos empresas de Cascavel e de todo o Oeste do Paraná com conserto especializado em paleteiras manuais hidráulicas, semielétricas e elétricas, de praticamente todas as marcas do mercado. Este guia mostra como funciona um reparo bem feito, quanto tempo leva, o que esperar de garantia e como evitar oficinas improvisadas que custam barato na hora e caro depois.

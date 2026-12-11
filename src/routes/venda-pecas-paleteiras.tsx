@@ -1,3 +1,4 @@
+import { ServiceFAQ } from "@/components/site/ServiceFAQ";
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePageShell, H2, P } from "@/components/site/ServicePageShell";
 import { Cog, Disc3, CircleDot, Layers, Droplets, Grip, GitBranch, Link2 } from "lucide-react";
@@ -5,11 +6,13 @@ import { Cog, Disc3, CircleDot, Layers, Droplets, Grip, GitBranch, Link2 } from 
 export const Route = createFileRoute("/venda-pecas-paleteiras")({
   head: () => ({
     meta: [
-      { title: "Peças para Paleteiras Hidráulicas | Venda em Cascavel | Hidraumil" },
-      { name: "description", content: "Compre peças para paleteiras hidráulicas em Cascavel. Cilindros, bombas, rodas, garfos, selos e muito mais. Peças originais e compatíveis com entrega rápida." },
-      { property: "og:title", content: "Peças para Paleteiras Hidráulicas em Cascavel | Hidraumil" },
-      { property: "og:description", content: "Cilindros, bombas, rodas, selos e mais — entrega rápida em Cascavel e região." },
+      { title: "Peças para Paleteira em Cascavel | Hidraumil" },
+      { name: "description", content: "Peças para paleteira em Cascavel: rodas, kits de vedação, bombas, cilindros, garfos e rolamentos Paletrans, Brasilfork, Vonder e Still. Peça no WhatsApp." },
+      { property: "og:title", content: "Peças para Paleteira em Cascavel | Hidraumil" },
+      { property: "og:description", content: "Peças para paleteira em Cascavel: rodas, kits de vedação, bombas, cilindros, garfos e rolamentos Paletrans, Brasilfork, Vonder e Still. Peça no WhatsApp." },
       { property: "og:url", content: "https://hidraumil.com.br/venda-pecas-paleteiras" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://hidraumil.com.br/venda-pecas-paleteiras" }],
   }),
@@ -17,20 +20,28 @@ export const Route = createFileRoute("/venda-pecas-paleteiras")({
 });
 
 const categorias = [
-  { icon: Cog, t: "Cilindros hidráulicos", d: "Cilindros completos e kits de reparo." },
-  { icon: Droplets, t: "Bombas hidráulicas", d: "Bombas novas e recondicionadas." },
-  { icon: Disc3, t: "Rodas e rodízios", d: "Rodas de carga, direção e nylon." },
-  { icon: Layers, t: "Garfos", d: "Garfos completos e reforçados." },
-  { icon: CircleDot, t: "Selos e vedações", d: "Kits de selos para bomba e cilindro." },
-  { icon: Grip, t: "Empunhaduras", d: "Empunhaduras completas e gatilhos." },
-  { icon: GitBranch, t: "Válvulas", d: "Válvulas de descida e retenção." },
-  { icon: Link2, t: "Correntes e pinos", d: "Correntes, pinos, anéis e fixadores." },
+  { icon: Disc3, t: "Rodas de carga e direcionais", d: "Rodas de poliuretano e nylon, simples e tandem, com ou sem rolamento." },
+  { icon: CircleDot, t: "Kits de vedação e reparo", d: "Kits completos para bomba e cilindro, retentores e anéis o-ring." },
+  { icon: Droplets, t: "Bombas hidráulicas", d: "Bombas completas e componentes, válvulas de descida e de alívio." },
+  { icon: Cog, t: "Cilindros", d: "Cilindros completos, hastes e pistões para os principais modelos." },
+  { icon: Layers, t: "Garfos", d: "Garfos e componentes de estrutura, pinos e buchas de articulação." },
+  { icon: GitBranch, t: "Rolamentos", d: "Rolamentos de rodas, eixos e articulações." },
+  { icon: Link2, t: "Molas", d: "Molas do timão, de retorno e do gatilho de comando." },
+  { icon: Grip, t: "Timão e comando", d: "Empunhaduras, gatilhos, correntes e hastes de comando." },
+];
+
+const marcas = ["Paletrans", "Brasilfork", "Vonder", "Still", "e outras marcas do mercado"];
+
+const faq = [
+  { q: "Vocês vendem peças para quais marcas de paleteira?", a: "Atendemos Paletrans, Brasilfork, Vonder, Still e outras marcas. Envie a marca e o modelo pelo WhatsApp (45) 99913-0659 para confirmar a peça." },
+  { q: "Como sei qual peça minha paleteira precisa?", a: "Envie fotos da peça e da placa de identificação pelo WhatsApp. A equipe identifica o item correto e confirma a disponibilidade." },
+  { q: "Vocês também instalam a peça?", a: "Sim. Se preferir, fazemos a troca na oficina com o conserto de paleteira, e o serviço sai com garantia por escrito." },
 ];
 
 function Page() {
   return (
     <ServicePageShell
-      title="Peças para Paleteiras Hidráulicas em Cascavel"
+      title="Peças para Paleteira em Cascavel"
       subtitle="Ampla linha de peças originais e compatíveis com entrega rápida em Cascavel e região Oeste do Paraná."
       serviceName="Venda de peças para paleteiras hidráulicas"
     >
@@ -48,11 +59,19 @@ function Page() {
       </section>
 
       <section>
+        <H2>Marcas atendidas</H2>
+        <ul className="mt-5 flex flex-wrap gap-3">
+          {marcas.map(m => <li key={m} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-secondary">{m}</li>)}
+        </ul>
+      </section>
+
+      <section>
         <H2>Solicite a peça que você precisa</H2>
         <P>
           Envie pelo WhatsApp a marca, modelo e — se possível — o código da peça ou foto do componente. Nossa equipe localiza o item correto, confirma disponibilidade e envia orçamento com prazo de entrega. Trabalhamos com peças de procedência e garantia.
         </P>
       </section>
+      <ServiceFAQ questions={faq} />
     </ServicePageShell>
   );
 }

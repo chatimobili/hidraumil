@@ -13,3 +13,12 @@
 - [x] Rewrite the eight city pages with 600–900 words and city-specific sectors, logistics, problems and three FAQs.
 - [x] Preserve URLs and visual patterns; update unique SEO and city Service coverage, nearby links and city directory links.
 - [x] Validate content uniqueness, word counts, metadata, schema and real navigation.
+
+## Auditoria SEO (dez/2026)
+- [x] Noindex em *.lovable.app e canonical sempre hidraumil.com.br
+- [x] Novo título/descrição da home
+- [x] Links com âncora exata (home, blog, cidades) e bloco "Outros serviços"
+- [x] Página de aluguel reforçada (modelos, planos, passos, cidades, FAQ)
+- [x] Página de peças reforçada (categorias, marcas, FAQ)
+- [x] 4 novas páginas de serviço + menu/rodapé/sitemap
+- [ ] GA4: aguardando o ID G-XXXXXXX do usuário (colocar em src/lib/analytics.ts)

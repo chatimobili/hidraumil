@@ -67,6 +67,23 @@ function checkLegacyRedirect(request: Request): Response | null {
   return Response.redirect(dest.toString(), 301);
 }
 
+// Copies served on *.lovable.app must never be indexed; the official domain stays "index, follow".
+async function applyPreviewNoindex(request: Request, response: Response): Promise<Response> {
+  const host = new URL(request.url).hostname;
+  const forwarded = request.headers.get("x-forwarded-host") ?? "";
+  const isPreview = [host, forwarded].some(h => h === "lovable.app" || h.endsWith(".lovable.app"));
+  if (!isPreview) return response;
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (!(headers.get("content-type") ?? "").includes("text/html")) {
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
+  const html = (await response.text()).replace(/<meta name="robots" content="index, follow"\s*\/?>/, '<meta name="robots" content="noindex, nofollow"/>');
+  headers.delete("content-length");
+  headers.delete("content-encoding");
+  return new Response(html, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
@@ -74,7 +91,7 @@ export default {
       if (redirect) return redirect;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return await applyPreviewNoindex(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

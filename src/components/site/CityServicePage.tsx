@@ -1,3 +1,4 @@
+import { ServiceAnchorLinks } from "@/components/site/ServiceAnchorLinks";
 import { Link } from "@tanstack/react-router";
 import { ServicePageShell, H2, P } from "@/components/site/ServicePageShell";
 import { CheckCircle2, HelpCircle } from "lucide-react";
@@ -28,7 +29,7 @@ export interface CityContent {
 }
 
 export function CityServicePage({ content }: { content: CityContent }) {
-  const pageUrl = `https://hidraumil.lovable.app/manutencao-paleteira-hidraulica-${content.citySlug}`;
+  const pageUrl = `https://hidraumil.com.br/manutencao-paleteira-hidraulica-${content.citySlug}`;
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -40,8 +41,8 @@ export function CityServicePage({ content }: { content: CityContent }) {
   const breadcrumbSchema = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://hidraumil.lovable.app/" },
-      { "@type": "ListItem", position: 2, name: "Cidades atendidas", item: "https://hidraumil.lovable.app/cidades-atendidas" },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://hidraumil.com.br/" },
+      { "@type": "ListItem", position: 2, name: "Cidades atendidas", item: "https://hidraumil.com.br/cidades-atendidas" },
       { "@type": "ListItem", position: 3, name: content.city, item: pageUrl },
     ],
   };
@@ -102,6 +103,7 @@ export function CityServicePage({ content }: { content: CityContent }) {
       <section>
         <H2>Também atendemos</H2>
         <P>{content.nearbyIntro}</P>
+        <ServiceAnchorLinks className="mt-5 text-muted-foreground text-lg leading-[1.7]" />
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {content.nearbyCities.map(city => (
             <Link key={city.slug} to={`/manutencao-paleteira-hidraulica-${city.slug}`} className="rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-secondary transition hover:border-primary hover:text-primary">

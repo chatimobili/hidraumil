@@ -16,3 +16,5 @@
 - Service-specific FAQ data must drive both the visible answers and FAQPage schema through the shared FAQ renderer.
 
 - City-specific prose, FAQs, road context and SEO copy live in the city catalog; leaf routes own head metadata and the service shell receives city-specific coverage to avoid duplicate generic claims.
+- Preview-host noindex is enforced server-side in src/server.ts (X-Robots-Tag + robots meta rewrite) and client-side via src/lib/analytics.ts; canonicals always use the official domain so copies never compete in search.
+- GA4 loads only on the official domain from src/lib/analytics.ts with a single delegated click listener for WhatsApp/tel events, so new links are tracked without per-button code.

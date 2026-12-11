@@ -12,11 +12,11 @@ export const Route = createFileRoute("/manutencao-paleteira-hidraulica-santa-hel
       { name: "description", content: content.description },
       { property: "og:title", content: content.seoTitle },
       { property: "og:description", content: content.description },
-      { property: "og:url", content: "https://hidraumil.lovable.app/manutencao-paleteira-hidraulica-santa-helena" },
+      { property: "og:url", content: "https://hidraumil.com.br/manutencao-paleteira-hidraulica-santa-helena" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://hidraumil.lovable.app/manutencao-paleteira-hidraulica-santa-helena" }],
+    links: [{ rel: "canonical", href: "https://hidraumil.com.br/manutencao-paleteira-hidraulica-santa-helena" }],
   }),
   component: () => <CityServicePage content={content} />,
 });

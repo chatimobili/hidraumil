@@ -1,5 +1,6 @@
 import { ServicePageShell, H2, H3, P } from "@/components/site/ServicePageShell";
 import { ServiceFAQ } from "@/components/site/ServiceFAQ";
+import { CityLinks } from "@/components/site/CityLinks";
 import type { RepairService } from "@/lib/hydraulic-repair-services";
 
 export function HydraulicRepairServicePage({ service }: { service: RepairService }) {
@@ -31,6 +32,7 @@ export function HydraulicRepairServicePage({ service }: { service: RepairService
           ))}
         </ol>
       </section>
+      {service.cityLinksIntro && <CityLinks intro={service.cityLinksIntro} />}
       <ServiceFAQ questions={service.questions} />
     </ServicePageShell>
   );

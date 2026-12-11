@@ -24,6 +24,7 @@ const clientLogos = [
 import { SITE, absoluteUrl } from "@/lib/site";
 
 import { FAQ } from "@/components/site/FAQ";
+import { ServiceAnchorLinks } from "@/components/site/ServiceAnchorLinks";
 import {
   ArrowRight,
   Truck, Wrench, CalendarCheck, Star,
@@ -35,16 +36,16 @@ import { Testimonials } from "@/components/site/Testimonials";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Hidráulica em Cascavel | Conserto de Paleteiras – Hidraumil" },
-      { name: "description", content: "Hidráulica em Cascavel há mais de 15 anos: conserto, manutenção e aluguel de paleteiras e macacos hidráulicos. Orçamento rápido pelo WhatsApp." },
-      { property: "og:title", content: "Hidráulica em Cascavel | Conserto de Paleteiras – Hidraumil" },
-      { property: "og:description", content: "Hidráulica em Cascavel há mais de 15 anos: conserto, manutenção e aluguel de paleteiras e macacos hidráulicos. Orçamento rápido pelo WhatsApp." },
+      { title: "Conserto e Manutenção de Paleteiras em Cascavel | Hidraumil" },
+      { name: "description", content: "Conserto, manutenção e aluguel de paleteiras e macacos hidráulicos em Cascavel e Oeste do PR há +15 anos. Garantia por escrito. Orçamento pelo WhatsApp." },
+      { property: "og:title", content: "Conserto e Manutenção de Paleteiras em Cascavel | Hidraumil" },
+      { property: "og:description", content: "Conserto, manutenção e aluguel de paleteiras e macacos hidráulicos em Cascavel e Oeste do PR há +15 anos. Garantia por escrito. Orçamento pelo WhatsApp." },
       { property: "og:url", content: "https://hidraumil.com.br" },
       { property: "og:image", content: absoluteUrl(heroImg) },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Hidráulica em Cascavel | Conserto de Paleteiras – Hidraumil" },
-      { name: "twitter:description", content: "Hidráulica em Cascavel há mais de 15 anos: conserto, manutenção e aluguel de paleteiras e macacos hidráulicos. Orçamento rápido pelo WhatsApp." },
+      { name: "twitter:title", content: "Conserto e Manutenção de Paleteiras em Cascavel | Hidraumil" },
+      { name: "twitter:description", content: "Conserto, manutenção e aluguel de paleteiras e macacos hidráulicos em Cascavel e Oeste do PR há +15 anos. Garantia por escrito. Orçamento pelo WhatsApp." },
       { name: "twitter:image", content: absoluteUrl(heroImg) },
     ],
     links: [
@@ -349,6 +350,7 @@ function Home() {
               Atendemos indústrias, distribuidoras, atacadistas e comércios em Cascavel, Foz do Iguaçu,
               Toledo, Marechal Cândido Rondon e toda a região Oeste do Paraná.
             </p>
+            <ServiceAnchorLinks />
           </div>
         </div>
       </section>
